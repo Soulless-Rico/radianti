@@ -32,6 +32,16 @@
                     </p>
                     <span class="card-arrow">→</span>
                 </RouterLink>
+
+                <RouterLink class="card" to="/detail/back/announcements">
+                    <div class="card-icon">📢</div>
+                    <h2>Announcements</h2>
+                    <p>
+                        Compose and publish announcements to all users.
+                        Set priority, author, and tags.
+                    </p>
+                    <span class="card-arrow">→</span>
+                </RouterLink>
             </div>
         </div>
     </div>

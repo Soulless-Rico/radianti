@@ -34,6 +34,18 @@ const routes = [
     path: "/detail/my-requests",
     component: () => import("./comps/user-dashboard.vue"),
   },
+
+  // messages.vue — announcements & request messages for logged-in users
+  {
+    path: "/detail/messages",
+    component: () => import("./comps/messages.vue"),
+  },
+
+  // announcements-admin.vue — admin compose & manage announcements
+  {
+    path: "/detail/back/announcements",
+    component: () => import("./comps/back/announcements-admin.vue"),
+  },
 ];
 
 const router = createRouter({

@@ -550,9 +550,26 @@ function getRequestState(contact) {
     if (!contact?.id) return "pending";
     return requestStates.value[String(contact.id)] || contact.state || "pending";
 }
-function setRequestState(contactId, state) {
+async function setRequestState(contactId, state) {
+    // 1. Optimistic update — local ref + in-memory contact object
     requestStates.value[String(contactId)] = state;
     saveRequestStatesToStorage();
+
+    const contact = contacts.value.find(c => String(c.id) === String(contactId));
+    if (contact) contact.state = state;
+
+    // 2. Persist to Supabase
+    const { error } = await supabase
+        .from("contacts")
+        .update({ state })
+        .eq("id", contactId);
+
+    if (error) {
+        console.error("Failed to save state to Supabase:", error.message);
+        // Roll back in-memory change so UI stays consistent with DB
+        requestStates.value[String(contactId)] = contact?.state ?? "pending";
+        if (contact) contact.state = requestStates.value[String(contactId)];
+    }
 }
 function getRequestPriority(contact) {
     if (!contact?.id) return "needs assignment";
@@ -1021,7 +1038,7 @@ onMounted(() => {
 .action-btn--notion { background: #ffffff; color: #171642; border-color: #171642; }
 .action-btn--notion:hover { background: #171642; color: #ffffff; }
 
-.action-btn--outline { background: transparent; color: #171642; border-color: #171642; }
+.action-btn--outline { color: #171642; border-color: #171642; background-color: white; }
 .action-btn--outline:hover { background: #171642; color: #ffffff; }
 
 .sync-status {
@@ -1096,7 +1113,7 @@ onMounted(() => {
 }
 .contact-card:hover { border-color: #171642; box-shadow: 0 8px 28px rgba(23,22,66,0.12); }
 .contact-card--hidden { opacity: 0.4; border-style: dashed; }
-.contact-card--expanded { border-color: #171642; }
+
 
 /* ── Card header ── */
 .card-header {

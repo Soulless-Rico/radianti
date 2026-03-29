@@ -31,6 +31,9 @@
                         <RouterLink v-if="role === 'user'" to="/detail/my-requests">
                             <button class="nav-btn nav-btn--teal">My Requests</button>
                         </RouterLink>
+                        <RouterLink v-if="role === 'user'" to="/detail/messages">
+                            <button class="nav-btn nav-btn--teal">Messages</button>
+                        </RouterLink>
                         <RouterLink v-if="role === 'moderator'" to="/detail/back">
                             <button class="nav-btn nav-btn--outline">Backend</button>
                         </RouterLink>
@@ -410,8 +413,8 @@ onUnmounted(() => { cancelAnimationFrame(animationId); });
 }
 
 .nav-btn:hover {
-    background: #2a2870;
-    border-color: #2a2870;
+    background: #0cd090;
+    border-color: #0cd090;
 }
 
 .nav-btn--outline {
@@ -420,14 +423,15 @@ onUnmounted(() => { cancelAnimationFrame(animationId); });
 }
 
 .nav-btn--outline:hover {
+    border-color: #171642;
     background: #171642;
     color: white;
 }
 
 .nav-btn--teal {
-    background: #0fefaa;
-    border-color: #0fefaa;
-    color: #171642;
+    background: #171642;
+    border-color: #171642;
+    color: white;
 }
 
 .nav-btn--teal:hover {
@@ -445,6 +449,7 @@ onUnmounted(() => { cancelAnimationFrame(animationId); });
 .nav-btn--logout:hover {
     opacity: 1;
     background: #171642;
+    border-color: #171642;
     color: white;
 }
 

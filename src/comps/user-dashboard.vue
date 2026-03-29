@@ -17,6 +17,7 @@ const router = useRouter();
 const session      = ref(null);
 const userEmail    = ref("");
 const userUsername = ref("");
+const state = ref("pending");
 
 function getSession() {
     try { return JSON.parse(localStorage.getItem("radianti_session") || "null"); }
@@ -29,16 +30,9 @@ const isLoading   = ref(false);
 const fetchError  = ref(null);
 const expandedId  = ref(null);
 
-// --- Read-only status data from localStorage (written by back-end.vue) ---
-const requestStates = ref({});
-
-function loadModeratorData() {
-    try { requestStates.value = JSON.parse(localStorage.getItem("requestStates") || "{}"); }
-    catch { requestStates.value = {}; }
-}
-
+// --- State is read directly from Supabase contact.state column ---
 function getRequestState(contact) {
-    return requestStates.value[String(contact.id)] || contact.state || "pending";
+    return state.value || "pending";
 }
 
 // --- Team mapping (same as back-end) ---
@@ -107,8 +101,7 @@ onMounted(() => {
     session.value      = s;
     userEmail.value    = s.email || "";
     userUsername.value = s.username || "";
-
-    loadModeratorData();
+    state.value        = s.state || "pending";
     fetchMyRequests();
 });
 </script>
